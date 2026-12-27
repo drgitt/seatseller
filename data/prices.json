@@ -1,51 +1,415 @@
 {
- "updatedAt": "2026-10-16T22:00:00-04:00",
+ "updatedAt": "2026-12-27T07:05:22-05:00",
  "games": {
   "g1": {
-   "low": 29,
+   "low": 33,
    "source": "TickPick",
-   "checkedAt": "2026-10-16T22:00:00-04:00"
+   "checkedAt": "2026-10-21T07:50:00-04:00",
+   "prevLow": 31,
+   "prevAt": "2026-10-19T07:53:19-04:00"
   },
   "g2": {
+   "low": 29,
+   "source": "TickPick",
+   "checkedAt": "2026-10-23T07:50:00-04:00",
+   "prevLow": 26,
+   "prevAt": "2026-10-21T07:50:00-04:00"
+  },
+  "g6": {
+   "low": 15,
+   "source": "TickPick",
+   "checkedAt": "2026-10-27T08:00:00-04:00",
+   "prevLow": 14,
+   "prevAt": "2026-10-24T07:50:00-04:00"
+  },
+  "g8": {
+   "low": 14,
+   "source": "TickPick",
+   "checkedAt": "2026-11-04T08:00:00-05:00",
+   "prevLow": 11,
+   "prevAt": "2026-11-02T08:00:00-05:00"
+  },
+  "g13": {
+   "low": 17,
+   "source": "TickPick",
+   "checkedAt": "2026-11-12T08:00:00-05:00",
+   "prevLow": 15,
+   "prevAt": "2026-11-11T08:00:00-05:00"
+  },
+  "g14": {
+   "low": 22,
+   "source": "TickPick",
+   "checkedAt": "2026-11-15T20:00:00-05:00",
+   "prevLow": 28,
+   "prevAt": "2026-11-12T08:00:00-05:00"
+  },
+  "g15": {
+   "low": 11,
+   "source": "TickPick",
+   "checkedAt": "2026-11-16T08:00:00-05:00",
+   "prevLow": 13,
+   "prevAt": "2026-11-15T20:00:00-05:00"
+  },
+  "g18": {
+   "low": 13,
+   "source": "TickPick",
+   "checkedAt": "2026-11-20T08:00:00-05:00",
+   "prevLow": 15,
+   "prevAt": "2026-11-16T08:00:00-05:00"
+  },
+  "g19": {
+   "low": 47,
+   "source": "TickPick",
+   "checkedAt": "2026-11-23T07:55:00-05:00",
+   "prevLow": 41,
+   "prevAt": "2026-11-20T08:00:00-05:00"
+  },
+  "g20": {
    "low": 21,
    "source": "TickPick",
-   "checkedAt": "2026-10-16T22:00:00-04:00"
+   "checkedAt": "2026-11-28T07:50:02-05:00",
+   "prevLow": 23,
+   "prevAt": "2026-11-25T07:50:00-05:00"
+  },
+  "g25": {
+   "low": 10,
+   "source": "TickPick",
+   "checkedAt": "2026-12-12T12:00:00-05:00",
+   "prevLow": 12,
+   "prevAt": "2026-12-11T12:00:00-05:00"
+  },
+  "g28": {
+   "low": 72,
+   "source": "TickPick",
+   "checkedAt": "2026-12-18T07:55:00-05:00",
+   "prevLow": 81,
+   "prevAt": "2026-12-17T08:00:00-05:00"
+  },
+  "g30": {
+   "low": 11,
+   "source": "TickPick",
+   "checkedAt": "2026-12-22T07:50:51-05:00",
+   "prevLow": 17,
+   "prevAt": "2026-12-21T07:55:00-05:00"
+  },
+  "g31": {
+   "low": 17,
+   "source": "TickPick",
+   "checkedAt": "2026-12-23T08:00:00-05:00",
+   "prevLow": 16,
+   "prevAt": "2026-12-22T07:50:51-05:00"
+  },
+  "g32": {
+   "low": 24,
+   "source": "TickPick",
+   "checkedAt": "2026-12-26T08:00:00-05:00",
+   "prevLow": 23,
+   "prevAt": "2026-12-25T07:51:24-05:00"
+  },
+  "g35": {
+   "low": 88,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 86,
+   "prevAt": "2026-12-26T08:00:00-05:00"
+  },
+  "g36": {
+   "low": 11,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 10,
+   "prevAt": "2026-12-25T07:51:24-05:00"
+  },
+  "g37": {
+   "low": 37,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 39,
+   "prevAt": "2026-12-26T08:00:00-05:00"
+  },
+  "g38": {
+   "low": 15,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 14,
+   "prevAt": "2026-12-26T08:00:00-05:00"
+  },
+  "g39": {
+   "low": 32,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 31,
+   "prevAt": "2026-12-25T07:51:24-05:00"
+  },
+  "g40": {
+   "low": 8,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 23,
+   "prevAt": "2026-12-23T08:00:00-05:00"
+  },
+  "g43": {
+   "low": 15,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 20,
+   "prevAt": "2026-12-19T08:00:00-05:00"
+  },
+  "g44": {
+   "low": 36,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 37,
+   "prevAt": "2026-12-23T08:00:00-05:00"
+  },
+  "g49": {
+   "low": 8,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 12,
+   "prevAt": "2026-12-21T07:55:00-05:00"
+  },
+  "g52": {
+   "low": 7,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 14,
+   "prevAt": "2026-12-05T12:00:00-05:00"
+  },
+  "g54": {
+   "low": 10,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 9,
+   "prevAt": "2026-12-25T07:51:24-05:00"
+  },
+  "g55": {
+   "low": 12,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 23,
+   "prevAt": "2026-12-21T07:55:00-05:00"
+  },
+  "g56": {
+   "low": 13,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 17,
+   "prevAt": "2026-12-05T12:00:00-05:00"
+  },
+  "g57": {
+   "low": 14,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 26,
+   "prevAt": "2026-12-19T08:00:00-05:00"
+  },
+  "g58": {
+   "low": 12,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 13,
+   "prevAt": "2026-12-23T08:00:00-05:00"
+  },
+  "g59": {
+   "low": 11,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 25,
+   "prevAt": "2026-12-23T08:00:00-05:00"
+  },
+  "g65": {
+   "low": 21,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 30,
+   "prevAt": "2026-12-23T08:00:00-05:00"
+  },
+  "g69": {
+   "low": 82,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 68,
+   "prevAt": "2026-12-22T07:50:51-05:00"
+  },
+  "g70": {
+   "low": 158,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 147,
+   "prevAt": "2026-12-22T07:50:51-05:00"
+  },
+  "g73": {
+   "low": 16,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 20,
+   "prevAt": "2026-12-22T07:50:51-05:00"
+  },
+  "g74": {
+   "low": 103,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 101,
+   "prevAt": "2026-12-25T07:51:24-05:00"
+  },
+  "g75": {
+   "low": 24,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 34,
+   "prevAt": "2026-12-23T08:00:00-05:00"
+  },
+  "g76": {
+   "low": 13,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 16,
+   "prevAt": "2026-12-21T07:55:00-05:00"
+  },
+  "g77": {
+   "low": 161,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 149,
+   "prevAt": "2026-12-26T08:00:00-05:00"
+  },
+  "g82": {
+   "low": 22,
+   "source": "TickPick",
+   "checkedAt": "2026-12-27T07:05:22-05:00",
+   "prevLow": 15,
+   "prevAt": "2026-12-25T07:51:24-05:00"
   }
  },
  "alerts": [],
  "records": {
-  "Atlanta Hawks": "0-0",
-  "Boston Celtics": "0-0",
-  "Brooklyn Nets": "0-0",
-  "Charlotte Hornets": "0-0",
-  "Chicago Bulls": "0-0",
-  "Cleveland Cavaliers": "0-0",
-  "Dallas Mavericks": "0-0",
-  "Denver Nuggets": "0-0",
-  "Detroit Pistons": "0-0",
-  "Golden State Warriors": "0-0",
-  "Houston Rockets": "0-0",
-  "Indiana Pacers": "0-0",
-  "LA Clippers": "0-0",
-  "Los Angeles Lakers": "0-0",
-  "Memphis Grizzlies": "0-0",
-  "Miami Heat": "0-0",
-  "Milwaukee Bucks": "0-0",
-  "Minnesota Timberwolves": "0-0",
-  "New Orleans Pelicans": "0-0",
-  "New York Knicks": "0-0",
-  "Oklahoma City Thunder": "0-0",
-  "Orlando Magic": "0-0",
-  "Philadelphia 76ers": "0-0",
-  "Phoenix Suns": "0-0",
-  "Portland Trail Blazers": "0-0",
-  "Sacramento Kings": "0-0",
-  "San Antonio Spurs": "0-0",
-  "Toronto Raptors": "0-0",
-  "Utah Jazz": "0-0",
-  "Washington Wizards": "0-0"
+  "Atlanta Hawks": "18-12",
+  "Boston Celtics": "23-8",
+  "Brooklyn Nets": "11-19",
+  "Charlotte Hornets": "12-18",
+  "Chicago Bulls": "13-17",
+  "Cleveland Cavaliers": "14-17",
+  "Dallas Mavericks": "18-11",
+  "Denver Nuggets": "17-12",
+  "Detroit Pistons": "17-13",
+  "Golden State Warriors": "15-16",
+  "Houston Rockets": "22-8",
+  "Indiana Pacers": "14-17",
+  "LA Clippers": "6-23",
+  "Los Angeles Lakers": "23-8",
+  "Memphis Grizzlies": "21-11",
+  "Miami Heat": "20-11",
+  "Milwaukee Bucks": "5-27",
+  "Minnesota Timberwolves": "21-11",
+  "New Orleans Pelicans": "8-24",
+  "New York Knicks": "15-16",
+  "Oklahoma City Thunder": "17-14",
+  "Orlando Magic": "15-14",
+  "Philadelphia 76ers": "20-11",
+  "Phoenix Suns": "15-15",
+  "Portland Trail Blazers": "17-14",
+  "Sacramento Kings": "4-25",
+  "San Antonio Spurs": "27-6",
+  "Toronto Raptors": "12-18",
+  "Utah Jazz": "8-24",
+  "Washington Wizards": "12-20",
+  "Anaheim Ducks": "18-18-3",
+  "Boston Bruins": "19-17-1",
+  "Buffalo Sabres": "19-13-5",
+  "Calgary Flames": "14-20-4",
+  "Carolina Hurricanes": "27-6-3",
+  "Chicago Blackhawks": "13-21-2",
+  "Colorado Avalanche": "22-9-5",
+  "Columbus Blue Jackets": "18-17-1",
+  "Dallas Stars": "22-12-2",
+  "Detroit Red Wings": "14-18-5",
+  "Edmonton Oilers": "27-8-4",
+  "Florida Panthers": "21-11-5",
+  "Los Angeles Kings": "15-17-3",
+  "Minnesota Wild": "24-8-7",
+  "Montreal Canadiens": "18-12-8",
+  "Nashville Predators": "19-10-8",
+  "New Jersey Devils": "27-11-0",
+  "New York Islanders": "18-12-7",
+  "New York Rangers": "19-16-3",
+  "Ottawa Senators": "23-10-5",
+  "Philadelphia Flyers": "15-17-7",
+  "Pittsburgh Penguins": "15-19-3",
+  "San Jose Sharks": "19-18-3",
+  "Seattle Kraken": "15-14-7",
+  "St. Louis Blues": "21-14-4",
+  "Tampa Bay Lightning": "20-12-5",
+  "Toronto Maple Leafs": "12-21-6",
+  "Utah Mammoth": "20-14-5",
+  "Vancouver Canucks": "8-29-2",
+  "Vegas Golden Knights": "20-9-9",
+  "Washington Capitals": "19-15-0",
+  "Winnipeg Jets": "19-15-5",
+  "Arizona Cardinals": "4-10",
+  "Atlanta Falcons": "4-10",
+  "Baltimore Ravens": "4-9-1",
+  "Buffalo Bills": "13-2",
+  "Carolina Panthers": "8-6",
+  "Chicago Bears": "12-3",
+  "Cincinnati Bengals": "10-5",
+  "Cleveland Browns": "8-6",
+  "Dallas Cowboys": "5-9",
+  "Denver Broncos": "11-4",
+  "Detroit Lions": "11-3",
+  "Green Bay Packers": "8-7",
+  "Houston Texans": "6-9",
+  "Indianapolis Colts": "4-11",
+  "Jacksonville Jaguars": "10-4",
+  "Kansas City Chiefs": "9-5",
+  "Las Vegas Raiders": "5-9",
+  "Los Angeles Chargers": "2-12",
+  "Los Angeles Rams": "8-7",
+  "Miami Dolphins": "1-13",
+  "Minnesota Vikings": "10-5",
+  "New England Patriots": "8-6",
+  "New Orleans Saints": "4-10",
+  "New York Giants": "8-5-1",
+  "New York Jets": "5-9",
+  "Philadelphia Eagles": "4-11",
+  "Pittsburgh Steelers": "8-5-1",
+  "San Francisco 49ers": "13-1",
+  "Seattle Seahawks": "10-5",
+  "Tampa Bay Buccaneers": "5-9",
+  "Tennessee Titans": "3-11",
+  "Washington Commanders": "7-7-1",
+  "Arizona Diamondbacks": "86-76",
+  "Athletics": "64-98",
+  "Atlanta Braves": "94-68",
+  "Baltimore Orioles": "79-82",
+  "Boston Red Sox": "87-75",
+  "Chicago Cubs": "89-73",
+  "Chicago White Sox": "84-78",
+  "Cincinnati Reds": "75-87",
+  "Cleveland Guardians": "85-77",
+  "Colorado Rockies": "58-104",
+  "Detroit Tigers": "76-86",
+  "Houston Astros": "81-81",
+  "Kansas City Royals": "69-93",
+  "Los Angeles Angels": "62-100",
+  "Los Angeles Dodgers": "100-62",
+  "Miami Marlins": "80-82",
+  "Milwaukee Brewers": "103-59",
+  "Minnesota Twins": "77-85",
+  "New York Mets": "74-88",
+  "New York Yankees": "93-68",
+  "Philadelphia Phillies": "88-74",
+  "Pittsburgh Pirates": "82-80",
+  "San Diego Padres": "91-71",
+  "San Francisco Giants": "65-97",
+  "Seattle Mariners": "76-86",
+  "St. Louis Cardinals": "77-85",
+  "Tampa Bay Rays": "98-64",
+  "Texas Rangers": "80-82",
+  "Toronto Blue Jays": "79-83",
+  "Washington Nationals": "77-85"
  },
- "recordsAt": "2026-10-17T20:00:00-04:00",
+ "recordsAt": "2026-12-27T07:05:22-05:00",
  "scheduleChanges": [],
  "links": {
   "g1": {
@@ -84,5 +448,507 @@
   "g25": {
    "VS": "https://www.vividseats.com/washington-wizards-tickets-capital-one-arena-12-12-2026/production/7431732"
   }
+ },
+ "history": {
+  "g1": [
+   [
+    "2026-10-19",
+    31
+   ],
+   [
+    "2026-10-21",
+    33
+   ]
+  ],
+  "g2": [
+   [
+    "2026-10-21",
+    26
+   ],
+   [
+    "2026-10-23",
+    29
+   ]
+  ],
+  "g6": [
+   [
+    "2026-10-24",
+    14
+   ],
+   [
+    "2026-10-27",
+    15
+   ]
+  ],
+  "g8": [
+   [
+    "2026-11-02",
+    11
+   ],
+   [
+    "2026-11-04",
+    14
+   ]
+  ],
+  "g13": [
+   [
+    "2026-11-11",
+    15
+   ],
+   [
+    "2026-11-12",
+    17
+   ]
+  ],
+  "g14": [
+   [
+    "2026-11-12",
+    28
+   ],
+   [
+    "2026-11-15",
+    22
+   ]
+  ],
+  "g15": [
+   [
+    "2026-11-15",
+    13
+   ],
+   [
+    "2026-11-16",
+    11
+   ]
+  ],
+  "g18": [
+   [
+    "2026-11-16",
+    15
+   ],
+   [
+    "2026-11-20",
+    13
+   ]
+  ],
+  "g19": [
+   [
+    "2026-11-20",
+    41
+   ],
+   [
+    "2026-11-23",
+    47
+   ]
+  ],
+  "g20": [
+   [
+    "2026-11-25",
+    23
+   ],
+   [
+    "2026-11-28",
+    21
+   ]
+  ],
+  "g25": [
+   [
+    "2026-12-11",
+    12
+   ],
+   [
+    "2026-12-12",
+    10
+   ]
+  ],
+  "g28": [
+   [
+    "2026-12-17",
+    81
+   ],
+   [
+    "2026-12-18",
+    72
+   ]
+  ],
+  "g30": [
+   [
+    "2026-12-21",
+    17
+   ],
+   [
+    "2026-12-22",
+    11
+   ]
+  ],
+  "g31": [
+   [
+    "2026-12-22",
+    16
+   ],
+   [
+    "2026-12-23",
+    17
+   ]
+  ],
+  "g32": [
+   [
+    "2026-12-25",
+    23
+   ],
+   [
+    "2026-12-26",
+    24
+   ]
+  ],
+  "g35": [
+   [
+    "2026-12-25",
+    87
+   ],
+   [
+    "2026-12-26",
+    86
+   ],
+   [
+    "2026-12-27",
+    88
+   ]
+  ],
+  "g36": [
+   [
+    "2026-12-25",
+    10
+   ],
+   [
+    "2026-12-26",
+    11
+   ],
+   [
+    "2026-12-27",
+    11
+   ]
+  ],
+  "g37": [
+   [
+    "2026-12-23",
+    43
+   ],
+   [
+    "2026-12-26",
+    39
+   ],
+   [
+    "2026-12-27",
+    37
+   ]
+  ],
+  "g38": [
+   [
+    "2026-12-23",
+    33
+   ],
+   [
+    "2026-12-26",
+    14
+   ],
+   [
+    "2026-12-27",
+    15
+   ]
+  ],
+  "g39": [
+   [
+    "2026-12-25",
+    31
+   ],
+   [
+    "2026-12-26",
+    32
+   ],
+   [
+    "2026-12-27",
+    32
+   ]
+  ],
+  "g40": [
+   [
+    "2026-12-23",
+    23
+   ],
+   [
+    "2026-12-26",
+    8
+   ],
+   [
+    "2026-12-27",
+    8
+   ]
+  ],
+  "g43": [
+   [
+    "2026-12-19",
+    20
+   ],
+   [
+    "2026-12-26",
+    15
+   ],
+   [
+    "2026-12-27",
+    15
+   ]
+  ],
+  "g44": [
+   [
+    "2026-12-05",
+    37
+   ],
+   [
+    "2026-12-23",
+    37
+   ],
+   [
+    "2026-12-27",
+    36
+   ]
+  ],
+  "g49": [
+   [
+    "2026-12-19",
+    17
+   ],
+   [
+    "2026-12-21",
+    12
+   ],
+   [
+    "2026-12-27",
+    8
+   ]
+  ],
+  "g52": [
+   [
+    "2026-12-05",
+    14
+   ],
+   [
+    "2026-12-21",
+    7
+   ],
+   [
+    "2026-12-27",
+    7
+   ]
+  ],
+  "g54": [
+   [
+    "2026-12-23",
+    17
+   ],
+   [
+    "2026-12-25",
+    9
+   ],
+   [
+    "2026-12-27",
+    10
+   ]
+  ],
+  "g55": [
+   [
+    "2026-12-21",
+    23
+   ],
+   [
+    "2026-12-22",
+    12
+   ],
+   [
+    "2026-12-27",
+    12
+   ]
+  ],
+  "g56": [
+   [
+    "2026-12-02",
+    16
+   ],
+   [
+    "2026-12-05",
+    17
+   ],
+   [
+    "2026-12-27",
+    13
+   ]
+  ],
+  "g57": [
+   [
+    "2026-12-19",
+    26
+   ],
+   [
+    "2026-12-25",
+    14
+   ],
+   [
+    "2026-12-27",
+    14
+   ]
+  ],
+  "g58": [
+   [
+    "2026-12-22",
+    12
+   ],
+   [
+    "2026-12-23",
+    13
+   ],
+   [
+    "2026-12-27",
+    12
+   ]
+  ],
+  "g59": [
+   [
+    "2026-12-22",
+    13
+   ],
+   [
+    "2026-12-23",
+    25
+   ],
+   [
+    "2026-12-27",
+    11
+   ]
+  ],
+  "g65": [
+   [
+    "2026-12-19",
+    30
+   ],
+   [
+    "2026-12-23",
+    30
+   ],
+   [
+    "2026-12-27",
+    21
+   ]
+  ],
+  "g69": [
+   [
+    "2026-12-05",
+    72
+   ],
+   [
+    "2026-12-22",
+    68
+   ],
+   [
+    "2026-12-27",
+    82
+   ]
+  ],
+  "g70": [
+   [
+    "2026-12-17",
+    150
+   ],
+   [
+    "2026-12-22",
+    147
+   ],
+   [
+    "2026-12-27",
+    158
+   ]
+  ],
+  "g73": [
+   [
+    "2026-12-05",
+    14
+   ],
+   [
+    "2026-12-22",
+    20
+   ],
+   [
+    "2026-12-27",
+    16
+   ]
+  ],
+  "g74": [
+   [
+    "2026-12-23",
+    72
+   ],
+   [
+    "2026-12-25",
+    101
+   ],
+   [
+    "2026-12-27",
+    103
+   ]
+  ],
+  "g75": [
+   [
+    "2026-12-22",
+    26
+   ],
+   [
+    "2026-12-23",
+    34
+   ],
+   [
+    "2026-12-27",
+    24
+   ]
+  ],
+  "g76": [
+   [
+    "2026-12-17",
+    10
+   ],
+   [
+    "2026-12-21",
+    16
+   ],
+   [
+    "2026-12-27",
+    13
+   ]
+  ],
+  "g77": [
+   [
+    "2026-12-25",
+    155
+   ],
+   [
+    "2026-12-26",
+    149
+   ],
+   [
+    "2026-12-27",
+    161
+   ]
+  ],
+  "g82": [
+   [
+    "2026-12-23",
+    32
+   ],
+   [
+    "2026-12-25",
+    15
+   ],
+   [
+    "2026-12-27",
+    22
+   ]
+  ]
  }
 }
