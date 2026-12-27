@@ -36,6 +36,7 @@ public class PriceCheckWorker extends Worker {
     static final String CHANNEL_ID = "seatseller_alerts";
     static final String PREFS = "seatseller";
     static final String DATA_URL = "https://raw.githubusercontent.com/drgitt/seatseller/main/data/prices.json";
+    static final String SYNC_URL = "https://iempjklnnisdcmflqqtv.supabase.co/rest/v1/rpc/ss_get_feed";
     private static final long MAX_ALERT_AGE_MS = 36L * 3600L * 1000L;
 
     public PriceCheckWorker(@NonNull Context context, @NonNull WorkerParameters params) {
@@ -90,6 +91,53 @@ public class PriceCheckWorker extends Worker {
         }
     }
 
+    /** The newer of the public price file and the private synced feed. Throws only if neither is readable. */
+    private static String fetchFeed(String code) throws Exception {
+        String pub = null;
+        Exception failure = null;
+        try {
+            pub = fetch(DATA_URL);
+        } catch (Exception e) {
+            failure = e;
+        }
+        int i = code.indexOf(':');
+        if (i > 0) {
+            try {
+                JSONObject feed = new JSONObject(postSync(code.substring(0, i), code.substring(i + 1))).optJSONObject("feed");
+                if (feed != null && (pub == null || parseTime(feed.optString("updatedAt", null))
+                        > parseTime(new JSONObject(pub).optString("updatedAt", null)))) {
+                    return feed.toString();
+                }
+            } catch (Exception e) {
+                // fall back to the public file
+            }
+        }
+        if (pub == null) throw failure;
+        return pub;
+    }
+
+    private static String postSync(String apiKey, String key) throws Exception {
+        HttpURLConnection c = (HttpURLConnection) new URL(SYNC_URL).openConnection();
+        c.setConnectTimeout(15000);
+        c.setReadTimeout(20000);
+        c.setRequestMethod("POST");
+        c.setRequestProperty("apikey", apiKey);
+        c.setRequestProperty("Content-Type", "application/json");
+        c.setDoOutput(true);
+        try (java.io.OutputStream out = c.getOutputStream()) {
+            out.write(new JSONObject().put("p_key", key).toString().getBytes("UTF-8"));
+        }
+        int status = c.getResponseCode();
+        if (status != 200) throw new Exception("HTTP " + status);
+        try (InputStream in = c.getInputStream()) {
+            ByteArrayOutputStream out = new ByteArrayOutputStream();
+            byte[] buf = new byte[8192];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            return out.toString("UTF-8");
+        }
+    }
+
     private static String fetch(String address) throws Exception {
         HttpURLConnection c = (HttpURLConnection) new URL(address + "?t=" + System.currentTimeMillis()).openConnection();
         c.setConnectTimeout(15000);
@@ -139,7 +187,7 @@ public class PriceCheckWorker extends Worker {
         SharedPreferences sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         String result;
         try {
-            String raw = fetch(DATA_URL);
+            String raw = fetchFeed(sp.getString("syncCode", ""));
             JSONObject root = new JSONObject(raw);
             sp.edit().putString("lastPrices", raw).apply();
             JSONObject games = root.optJSONObject("games");

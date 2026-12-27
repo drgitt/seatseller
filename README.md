@@ -139,3 +139,12 @@ Needs JDK 21 and the Android SDK. The debug keystore in the repo is a personal s
 
 ### Private signing key (optional)
 The committed key is public, so anyone could build an APK that installs over yours. To use a private key: make a keystore, then add GitHub repo secrets `KEYSTORE_BASE64` (base64 of the file), `KEYSTORE_PASSWORD`, `KEY_ALIAS`, and optionally `KEY_PASSWORD`. The workflow uses them when present and falls back to the committed key otherwise. Switching keys means Android will make you **uninstall and reinstall once**, so make a backup first and restore after.
+
+## Private sync (Supabase)
+
+The app can read sales your agents record, and a private price feed, from Supabase.
+
+1. In the Supabase SQL editor run `select ss_new_app_key();` and copy the result. It is shown once; running it again replaces the old code.
+2. In the app open Settings, paste it under **Sync**, and tap **Save and sync**.
+
+The code is stored on the phone only and is not part of backups made by the app. Agents record sales with `ss_report_sale`, using `game_key` of `g<game number>` or the game date (`YYYY-MM-DD`). The public `data/prices.json` stays in use until the daily task writes `ss_feed`.

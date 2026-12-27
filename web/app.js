@@ -26,7 +26,7 @@
   var WIZ_SEATS = "Section 109, Row E, seats 1-2";
   var WIZ = {id: "wiz", name: "Washington Wizards", league: "NBA", venue: "Capital One Arena", seats: WIZ_SEATS, seatCount: 2, face: "", builtin: true, games: []};
   var MKTS = [["TM","Ticketmaster",15],["SH","StubHub",10],["SG","SeatGeek",10],["VS","Vivid Seats",10],["TP","TickPick",10],["OT","Other",10]];
-  var state = {v: 2, active: "wiz", all: false, teams: [WIZ], prices: {}, sales: {}, paid: {}, mhist: {}, prefs: {theme: "system", weeks: 3, view: "soon", drop: 25, jump: 15, usual: "TM", calName: "Ticketmaster", gameHour: 19, weeklyOn: true, weeklyDay: 1, weeklyHour: 10, target: 10, digestOn: true, digestHour: 8, setupDone: false, listDays: 3, lastCall: true, sort: "date", spike: 25, weather: true, fees: {TM: 15, SH: 10, SG: 10, VS: 10, TP: 10, OT: 10}}};
+  var state = {v: 2, active: "wiz", all: false, teams: [WIZ], prices: {}, sales: {}, hidden: [], paid: {}, mhist: {}, prefs: {theme: "system", weeks: 3, view: "soon", drop: 25, jump: 15, usual: "TM", calName: "Ticketmaster", gameHour: 19, weeklyOn: true, weeklyDay: 1, weeklyHour: 10, target: 10, digestOn: true, digestHour: 8, setupDone: false, listDays: 3, lastCall: true, sort: "date", spike: 25, weather: true, fees: {TM: 15, SH: 10, SG: 10, VS: 10, TP: 10, OT: 10}}};
   var RECORDS = {}, LIVE = {}, SCHED = {}, HIST = {}, WX = {};
   var LINKS = {}, MARKET = {}, ALERTS = [], UPDATED = null, FETCH_NOTE = "";
   var Native = null;
@@ -41,7 +41,7 @@
     var s = null;
     try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
     if (s && s.teams && s.teams.length) {
-      state.teams = s.teams; state.active = s.active || s.teams[0].id; state.all = !!s.all; state.prices = s.prices || {}; state.sales = s.sales || {}; state.paid = s.paid || {}; state.mhist = s.mhist || {};
+      state.teams = s.teams; state.active = s.active || s.teams[0].id; state.all = !!s.all; state.prices = s.prices || {}; state.sales = s.sales || {}; state.hidden = s.hidden || []; state.paid = s.paid || {}; state.mhist = s.mhist || {};
       for (var k in state.prefs) if (k !== "fees" && s.prefs && s.prefs[k] != null) state.prefs[k] = s.prefs[k];
       if (s.prefs && s.prefs.fees) for (var m in s.prefs.fees) state.prefs.fees[m] = s.prefs.fees[m];
     } else {
@@ -162,7 +162,11 @@
     set("ask-", askRange(p)); paintNote(g);
   }
   function salesOf(T, g) { var v = (state.sales[T.id] || {})[g]; return !v ? [] : Array.isArray(v) ? v : [v]; }
-  function setSales(T, g, arr) { var S = state.sales[T.id] || (state.sales[T.id] = {}); if (arr.length) S[g] = arr; else delete S[g]; }
+  function setSales(T, g, arr) {
+    // A synced sale removed here is remembered, so the next sync doesn't bring it back.
+    var kept = {}; arr.forEach(function (x) { if (x.rid != null) kept[x.rid] = 1; });
+    salesOf(T, g).forEach(function (x) { if (x.rid != null && !kept[x.rid]) state.hidden.push(x.rid); });
+    var S = state.sales[T.id] || (state.sales[T.id] = {}); if (arr.length) S[g] = arr; else delete S[g]; }
   function seatsOwned(T) { return Math.max(1, parseInt(T.seatCount, 10) || 2); }
   function soldN(T, g) { return salesOf(T, g).reduce(function (a, x) { return a + (x.n || 0); }, 0); }
   function seatsLeft(T, g) { return Math.max(0, seatsOwned(T) - soldN(T, g)); }
@@ -416,18 +420,91 @@
     }, function (e) { if (to) clearTimeout(to); throw e; });
   }
 
+  /* ---------- private sync (Supabase) ---------- */
+  var SYNC_URL = "https://iempjklnnisdcmflqqtv.supabase.co/rest/v1/rpc/ss_get_feed";
+  var SKEY = "ss-sync", SYNC_NOTE = ""; // the code is kept apart from state so it never lands in a backup
+  function syncCode() { try { return localStorage.getItem(SKEY) || ""; } catch (e) { return ""; } }
+  function fetchSync() {
+    var c = syncCode(), i = c.indexOf(":");
+    if (i < 0) return Promise.resolve(null);
+    var ctl = window.AbortController ? new AbortController() : null, to = ctl && setTimeout(function () { ctl.abort(); }, 10000);
+    return fetch(SYNC_URL, {method: "POST", cache: "no-store", signal: ctl ? ctl.signal : undefined,
+      headers: {"apikey": c.slice(0, i), "Content-Type": "application/json"}, body: JSON.stringify({p_key: c.slice(i + 1)})
+    }).then(function (r) {
+      if (to) clearTimeout(to);
+      if (!r.ok) { var e = new Error("HTTP " + r.status); e.status = r.status; throw e; } return r.json();
+    }, function (e) { if (to) clearTimeout(to); throw e; });
+  }
+  function syncGame(T, key) {
+    var k = String(key || "").trim(), m = k.match(/^g?(\d{1,3})$/i), d = k.match(/\d{4}-\d{2}-\d{2}/);
+    var hit = games(T).filter(function (G) { return m ? String(G.id) === m[1] : d ? G.date === d[0] || G.was === d[0] : false; });
+    return hit.length === 1 ? String(hit[0].id) : null;
+  }
+  function syncMk(platform) {
+    var p = String(platform || "").toUpperCase().replace(/[^A-Z]/g, "");
+    for (var i = 0; i < MKTS.length; i++) if (p === MKTS[i][0] || p === MKTS[i][1].toUpperCase().replace(/[^A-Z]/g, "")) return MKTS[i][0];
+    return "OT";
+  }
+  /* Folds agent-reported sales into the Wizards sales. Returns {changed, count, skipped}. */
+  function mergeSales(list) {
+    var T = state.teams.filter(function (t) { return t.id === "wiz"; })[0], out = {changed: false, count: 0, skipped: 0};
+    if (!T || !Array.isArray(list)) return out;
+    var S = state.sales.wiz || (state.sales.wiz = {}), before = JSON.stringify(S), prev = {};
+    Object.keys(S).forEach(function (g) {
+      S[g] = salesOf(T, g).filter(function (x) { if (x.rid != null && !x.edited) { prev[x.rid] = x; return false; } return true; });
+    });
+    list.forEach(function (s) {
+      if (state.hidden.indexOf(s.id) >= 0) return;
+      var mine = null;
+      Object.keys(S).forEach(function (g) { S[g].forEach(function (x) { if (x.rid === s.id) mine = g; }); });
+      if (mine) { // edited on this phone: the edit wins unless the sale was cancelled
+        if (s.status !== "sold") S[mine] = S[mine].filter(function (x) { return x.rid !== s.id; }); else out.count++;
+        return;
+      }
+      if (s.status !== "sold") return;
+      var g = syncGame(T, s.game_key), n = parseInt(s.qty, 10), price = null, mk = syncMk(s.platform), fp = null;
+      if (n > 0) price = s.price_each != null ? +s.price_each : s.gross != null ? s.gross / n : null;
+      if (price == null && n > 0 && s.net_payout != null) { price = s.net_payout / n; fp = 0; }
+      if (!g || price == null) { out.skipped++; return; }
+      var arr = S[g] || (S[g] = []), old = prev[s.id];
+      var same = arr.filter(function (x) { return x.rid == null && x.n === n && Math.abs(x.price - price) < 0.01; })[0];
+      out.count++;
+      if (same) { same.rid = s.id; same.edited = true; if (same.payout == null && s.net_payout != null) same.payout = +s.net_payout; return; } // already marked by hand
+      var rec = {n: n, price: Math.round(price * 100) / 100, mk: mk, fee: fp != null ? fp : fee(mk), at: Date.parse(s.sold_at) || (old && old.at) || Date.parse(s.updated_at) || Date.now(), rid: s.id};
+      if (s.net_payout != null) { rec.payout = +s.net_payout; if (fp == null) rec.fee = Math.round((1 - s.net_payout / (price * n)) * 1000) / 10; }
+      if (old && old.after) rec.after = old.after;
+      arr.push(rec);
+    });
+    Object.keys(S).forEach(function (g) { if (!S[g].length) delete S[g]; });
+    out.changed = JSON.stringify(S) !== before;
+    return out;
+  }
+
   function loadPrices() {
-    return fetchJSON(DATA_URL + "?t=" + Date.now()).then(function (p) {
-      applyPrices(p); FETCH_NOTE = "";
-      try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch (e) {}
-      recordMarket(); render(); syncReminders(); pushWidget();
-    }).catch(function (e) {
+    var pub = fetchJSON(DATA_URL + "?t=" + Date.now()).then(function (p) { return {p: p}; }, function (e) { return {err: e}; });
+    var priv = fetchSync().then(function (r) { return {r: r}; }, function (e) { return {err: e}; });
+    return Promise.all([pub, priv]).then(function (res) {
+      var p = res[0].p, r = res[1].r, sales = null;
+      if (r && r.feed && (!p || Date.parse(r.feed.updatedAt) > Date.parse(p.updatedAt))) p = r.feed;
+      if (r) sales = mergeSales(r.sales);
+      SYNC_NOTE = !syncCode() ? "" : r ? "Connected. " + sales.count + " synced sale(s)" + (sales.skipped ? ", " + sales.skipped + " could not be matched to a game" : "") + "."
+        : res[1].err && res[1].err.status ? "Sync code not accepted (HTTP " + res[1].err.status + "). Check that you pasted all of it." : "Could not reach sync. Showing saved data.";
+      paintSync();
+      if (sales && sales.changed) save();
+      if (p) {
+        applyPrices(p); FETCH_NOTE = "";
+        try { localStorage.setItem(PKEY, JSON.stringify(p)); } catch (e) {}
+        recordMarket(); render(); syncReminders(); pushWidget();
+        return;
+      }
+      var e = res[0].err;
       FETCH_NOTE = e && e.status === 404 ? "price feed not reachable (repo may be private)" : "offline, showing saved prices";
       if (!UPDATED) {
         return fetchJSON("prices.seed.json", 3000).then(function (p) { applyPrices(p); render(); }).catch(function () { render(); });
       } render();
     });
   }
+  function paintSync() { $("syncStatus").textContent = SYNC_NOTE || (syncCode() ? "Code saved." : "Not set up. Paste your sync code to see sales your agents record."); }
 
   /* ---------- venue autofill ---------- */
   function norm(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
@@ -515,7 +592,7 @@
     $("prefTarget").value = state.prefs.target; $("prefDigest").checked = state.prefs.digestOn !== false; $("prefDigestHour").value = state.prefs.digestHour || 8;
     $("prefSort").value = state.prefs.sort; $("prefSpike").value = state.prefs.spike; $("prefWeather").checked = !!state.prefs.weather;
     $("tSeatCount").value = T.seatCount || 2; $("tPartner").value = (T.partner && T.partner.name) || ""; $("tPartnerPct").value = (T.partner && T.partner.pct) || 50;
-    paintNative(); openDlg($("settingsDlg"));
+    $("syncCode").value = syncCode(); paintSync(); paintNative(); openDlg($("settingsDlg"));
   }
   function openTeamDlg() {
     $("teamForm").reset(); venueDirty = false; lookupSeq++; fillDatalist();
@@ -1278,12 +1355,21 @@
       if (hasPo) fp = Math.round((1 - po / (p * n)) * 1000) / 10;
       var rec = {n: n, price: p, mk: $("sMk").value, fee: fp, at: old ? old.at : Date.now()};
       if (hasPo) rec.payout = po; if (old && old.after) rec.after = old.after;
+      if (old && old.rid != null) { rec.rid = old.rid; rec.edited = true; }
       if (old) arr[soldIdx] = rec; else arr.push(rec);
       setSales(T, soldGame, arr);
       var lf = hasPo ? learnFee(rec.mk) : null; if (lf != null) toast("Learned: " + mkName(rec.mk) + " fee is about " + lf + "%");
       save(); render();
     });
     $("sRemove").addEventListener("click", function () { var T = team(), arr = salesOf(T, soldGame).slice(); if (soldIdx >= 0) arr.splice(soldIdx, 1); setSales(T, soldGame, arr); save(); closeDlg($("soldDlg")); render(); });
+    // sync
+    $("syncSave").addEventListener("click", function () {
+      var c = $("syncCode").value.replace(/\s/g, "");
+      if (c && c.indexOf(":") < 0) { $("syncStatus").textContent = "That doesn't look like a sync code. Copy the whole line."; return; }
+      try { if (c) localStorage.setItem(SKEY, c); else localStorage.removeItem(SKEY); } catch (e) {}
+      if (Native && Native.setSyncCode) Native.setSyncCode({code: c}).catch(function () {});
+      SYNC_NOTE = c ? "Checking…" : ""; paintSync(); loadPrices();
+    });
     // backup
     $("bkChoose").addEventListener("click", function () { Native.chooseBackupFile({json: backupJSON()}).then(paintBackup).catch(function () { $("bkStatus").textContent = "That location didn't work. Pick a folder you can write to, like My Drive."; }); });
     $("bkNow").addEventListener("click", function () {

@@ -71,6 +71,12 @@ public class SeatSellerPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void setSyncCode(PluginCall call) {
+        sp().edit().putString("syncCode", call.getString("code", "")).apply();
+        call.resolve();
+    }
+
+    @PluginMethod
     public void requestPermission(PluginCall call) {
         PriceCheckWorker.ensureChannel(getContext());
         if (Build.VERSION.SDK_INT >= 33 && getPermissionState("notifications") != PermissionState.GRANTED) {
